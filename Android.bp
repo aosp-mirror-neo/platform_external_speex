@@ -46,18 +46,10 @@ license {
     ],
 }
 
-cc_library_shared {
-    name: "libspeexresampler",
+cc_defaults {
+    name: "libspeexresampler_defaults",
 
-    vendor_available: true,
-    product_available: true,
-    double_loadable: true,
     host_supported: true,
-    apex_available: [
-        "//apex_available:platform",
-        "com.android.media",
-        "com.android.media.swcodec",
-    ],
     min_sdk_version: "29",
 
     arch: {
@@ -70,7 +62,6 @@ cc_library_shared {
 
     cflags: [
         "-DEXPORT=__attribute__((visibility(\"default\")))",
-        "-DFIXED_POINT",
         "-DHAVE_STDINT_H",
         "-DRESAMPLE_FULL_SINC_TABLE",
         "-O3",
@@ -88,4 +79,39 @@ cc_library_shared {
         integer_overflow: true,
         misc_undefined: ["bounds"],
     },
+}
+
+cc_library_shared {
+    name: "libspeexresampler",
+    defaults: ["libspeexresampler_defaults"],
+
+    vendor_available: true,
+    product_available: true,
+    double_loadable: true,
+
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.media",
+        "com.android.media.swcodec",
+    ],
+
+    cflags: [
+        "-DFIXED_POINT",
+    ],
+}
+
+cc_library_shared {
+    name: "libspeexresampler_float",
+    defaults: ["libspeexresampler_defaults"],
+
+    vendor: true,
+
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.hardware.audio.desktop",
+    ],
+
+    cflags: [
+        "-DFLOATING_POINT",
+    ],
 }
